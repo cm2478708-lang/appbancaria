@@ -11,6 +11,7 @@ package com.mycompany.appbancaria;
 public class AppBancaria {
 
     public static void main(String[] args) {
-        System.out.println("Hello");
+        VentanaPrincipal vp = new VentanaPrincipal();
+        vp.setVisible(true);
     }
 }
