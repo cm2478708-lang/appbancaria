@@ -3,18 +3,27 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package com.mycompany.appbancaria;
-
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author Bilsox
  */
 public class PanelAdmin extends javax.swing.JPanel {
 
-    /**
-     * Creates new form PanelAdmin
-     */
+    
     public PanelAdmin() {
         initComponents();
+        DefaultTableModel modelo = (DefaultTableModel) tblUsuarios.getModel();
+        modelo.setRowCount(0); 
+
+        for (Cuenta c : BancoDatos.getCuentas()) {
+            modelo.addRow(new Object[]{
+                c.getNombreCompleto(),
+                c.getNumeroCuenta(),
+                c.getNipCuenta(),
+                "$" + String.format("%.2f", c.getSaldo())
+            });
+        }
     }
 
     /**
@@ -31,7 +40,12 @@ public class PanelAdmin extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblRegistros = new javax.swing.JTable();
         jLabel2 = new javax.swing.JLabel();
+<<<<<<< Updated upstream
         jScrollPane2 = new javax.swing.JScrollPane();
+=======
+        jLabel3 = new javax.swing.JLabel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+>>>>>>> Stashed changes
         tblUsuarios = new javax.swing.JTable();
 
         jPanel1.setBackground(new java.awt.Color(0, 0, 204));
@@ -81,6 +95,7 @@ public class PanelAdmin extends javax.swing.JPanel {
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel2.setText("Ultimos 20 registros");
 
+<<<<<<< Updated upstream
         tblUsuarios.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null},
@@ -102,6 +117,59 @@ public class PanelAdmin extends javax.swing.JPanel {
         tblUsuarios.setSelectionBackground(new java.awt.Color(153, 153, 153));
         tblUsuarios.setShowGrid(true);
         jScrollPane2.setViewportView(tblUsuarios);
+=======
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel3.setText("Usuarios");
+
+        tblUsuarios.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Usuario", "No.Cuenta", "Nip", "Saldo"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblUsuarios.setGridColor(new java.awt.Color(102, 102, 102));
+        tblUsuarios.setShowGrid(true);
+        jScrollPane3.setViewportView(tblUsuarios);
+>>>>>>> Stashed changes
         if (tblUsuarios.getColumnModel().getColumnCount() > 0) {
             tblUsuarios.getColumnModel().getColumn(0).setResizable(false);
             tblUsuarios.getColumnModel().getColumn(1).setResizable(false);
@@ -142,7 +210,11 @@ public class PanelAdmin extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
+<<<<<<< Updated upstream
     private javax.swing.JScrollPane jScrollPane2;
+=======
+    private javax.swing.JScrollPane jScrollPane3;
+>>>>>>> Stashed changes
     private javax.swing.JTable tblRegistros;
     private javax.swing.JTable tblUsuarios;
     // End of variables declaration//GEN-END:variables

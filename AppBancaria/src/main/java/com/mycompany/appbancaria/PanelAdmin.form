@@ -158,9 +158,17 @@
         <Component class="javax.swing.JTable" name="tblUsuarios">
           <Properties>
             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+<<<<<<< Updated upstream
               <Table columnCount="2" rowCount="10">
                 <Column editable="true" title="NO.Cuenta" type="java.lang.Object"/>
                 <Column editable="true" title="Saldo" type="java.lang.Object"/>
+=======
+              <Table columnCount="4" rowCount="30">
+                <Column editable="false" title="Usuario" type="java.lang.Object"/>
+                <Column editable="false" title="No.Cuenta" type="java.lang.Object"/>
+                <Column editable="false" title="Nip" type="java.lang.Object"/>
+                <Column editable="false" title="Saldo" type="java.lang.Object"/>
+>>>>>>> Stashed changes
               </Table>
             </Property>
             <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
