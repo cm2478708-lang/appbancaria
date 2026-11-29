@@ -173,7 +173,9 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         }
 
         
-        Cuenta cuentaEncontrada = null;
+        Cuenta cuentaEncontrada = BancoDatos.iniciarSesion(
+        cuentaOCorreo,
+        nipOContra);
         for (Cuenta c : BancoDatos.getCuentas()) {
             boolean coincideCuenta = c.getNumeroCuenta().equals(cuentaOCorreo)
                     || c.getCorreo().equalsIgnoreCase(cuentaOCorreo);

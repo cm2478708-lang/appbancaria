@@ -49,6 +49,8 @@ public class VentanaRegistro extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setPreferredSize(new java.awt.Dimension(1000, 700));
 
+        txtContrasena.addActionListener(this::txtContrasenaActionPerformed);
+
         jLabel1.setFont(new java.awt.Font("Segoe UI Emoji", 0, 200)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 0, 204));
         jLabel1.setText("🐴");
@@ -71,6 +73,7 @@ public class VentanaRegistro extends javax.swing.JFrame {
         btnAtras.addActionListener(this::btnAtrasActionPerformed);
 
         txtNombre.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtNombre.addActionListener(this::txtNombreActionPerformed);
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel3.setText("Nombre completo");
@@ -195,8 +198,22 @@ public class VentanaRegistro extends javax.swing.JFrame {
         }
 
        
-        Cuenta nuevaCuenta = BancoDatos.registrarCuenta(nombre, correo, contrasena);
+Cuenta nuevaCuenta;
 
+try {
+    nuevaCuenta = BancoDatos.registrarCuenta(nombre, correo, contrasena);
+
+} catch (IllegalStateException ex) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            ex.getMessage(),
+            "Error al guardar",
+            JOptionPane.ERROR_MESSAGE
+    );
+
+    return;
+}
         String mensajeExito = "¡Registro exitoso en Potro Bank!\n\n"
                 + "Titular: " + nuevaCuenta.getNombreCompleto() + "\n"
                 + "Correo: " + nuevaCuenta.getCorreo() + "\n"
@@ -216,6 +233,14 @@ public class VentanaRegistro extends javax.swing.JFrame {
         vp.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void txtNombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNombreActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtNombreActionPerformed
+
+    private void txtContrasenaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtContrasenaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtContrasenaActionPerformed
 
     /**
      * @param args the command line arguments
