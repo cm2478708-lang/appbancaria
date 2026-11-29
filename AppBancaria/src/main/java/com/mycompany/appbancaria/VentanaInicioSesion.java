@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.appbancaria;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -12,9 +13,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaInicioSesion.class.getName());
 
-    /**
-     * Creates new form VentanaInicioSesion
-     */
+    
     public VentanaInicioSesion() {
         initComponents();
         setLocationRelativeTo(null);
@@ -35,10 +34,10 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jButton2 = new javax.swing.JButton();
         btnAtras = new javax.swing.JButton();
-        jTextField1 = new javax.swing.JTextField();
+        txtCuenta = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        jPasswordField1 = new javax.swing.JPasswordField();
+        txtContrasena = new javax.swing.JPasswordField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("POTRO BANK");
@@ -59,6 +58,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         jButton2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton2.setForeground(new java.awt.Color(0, 0, 204));
         jButton2.setText("INICIAR SESIÓN");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         btnAtras.setBackground(new java.awt.Color(204, 204, 204));
         btnAtras.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -66,13 +66,13 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         btnAtras.setText("ATRAS");
         btnAtras.addActionListener(this::btnAtrasActionPerformed);
 
-        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtCuenta.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel3.setText("No.Cuenta");
+        jLabel3.setText("Usuario");
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel4.setText("NIP");
+        jLabel4.setText("Contra");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -96,11 +96,11 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
                                     .addGroup(jPanel1Layout.createSequentialGroup()
                                         .addComponent(jLabel4)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addComponent(txtContrasena, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE))
                                     .addGroup(jPanel1Layout.createSequentialGroup()
                                         .addComponent(jLabel3)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                                        .addComponent(txtCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE))))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(403, 403, 403)
                         .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -115,12 +115,12 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtContrasena, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(100, 100, 100)
@@ -145,6 +145,75 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         VentanaPrincipal vp = new VentanaPrincipal();
         dispose();
     }//GEN-LAST:event_btnAtrasActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        String cuentaOCorreo = txtCuenta.getText().trim();
+        String nipOContra = txtContrasena.getText().trim();
+
+        if (cuentaOCorreo.isEmpty() || nipOContra.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Ingresa tu número de cuenta (16 dígitos) y tu NIP.",
+                    "Campos vacíos",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        
+        if (cuentaOCorreo.equalsIgnoreCase("admin") && nipOContra.equals("admin")) {
+            javax.swing.JFrame ventanaAdmin = new javax.swing.JFrame("Potro Bank - Panel Admin");
+            ventanaAdmin.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
+            ventanaAdmin.setContentPane(new PanelAdmin());
+            ventanaAdmin.pack();
+            ventanaAdmin.setLocationRelativeTo(null);
+            ventanaAdmin.setVisible(true);
+            this.dispose();
+            return;
+        }
+
+        
+        Cuenta cuentaEncontrada = null;
+        for (Cuenta c : BancoDatos.getCuentas()) {
+            boolean coincideCuenta = c.getNumeroCuenta().equals(cuentaOCorreo)
+                    || c.getCorreo().equalsIgnoreCase(cuentaOCorreo);
+            boolean coincideNip = c.getNipCuenta().equals(nipOContra)
+                    || c.getContrasena().equals(nipOContra);
+
+            if (coincideCuenta && coincideNip) {
+                cuentaEncontrada = c;
+                break;
+            }
+        }
+
+        if (cuentaEncontrada == null) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Número de cuenta o NIP incorrectos.",
+                    "Error de acceso",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        
+        JOptionPane.showMessageDialog(
+                this,
+                "¡Bienvenido, " + cuentaEncontrada.getNombreCompleto() + "!\n"
+                + "No. de Cuenta: " + cuentaEncontrada.getNumeroCuenta() + "\n"
+                + "Saldo actual: $" + String.format("%.2f", cuentaEncontrada.getSaldo()),
+                "Sesión iniciada",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+
+        javax.swing.JFrame ventanaAdmin = new javax.swing.JFrame("Potro Bank - Panel Admin");
+        ventanaAdmin.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
+        ventanaAdmin.setContentPane(new PanelAdmin());
+        ventanaAdmin.pack();
+        ventanaAdmin.setLocationRelativeTo(null);
+        ventanaAdmin.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -179,7 +248,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPasswordField jPasswordField1;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JPasswordField txtContrasena;
+    private javax.swing.JTextField txtCuenta;
     // End of variables declaration//GEN-END:variables
 }
