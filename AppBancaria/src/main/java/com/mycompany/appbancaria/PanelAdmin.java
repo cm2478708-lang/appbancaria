@@ -125,7 +125,7 @@ public class PanelAdmin extends javax.swing.JPanel {
                 {null, null, null, null}
             },
             new String [] {
-                "Usuario", "No.Cuenta", "Nip", "Saldo"
+                "Nombre", "No.Cuenta", "Nip", "Saldo"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -143,6 +143,8 @@ public class PanelAdmin extends javax.swing.JPanel {
         if (tblUsuarios.getColumnModel().getColumnCount() > 0) {
             tblUsuarios.getColumnModel().getColumn(0).setResizable(false);
             tblUsuarios.getColumnModel().getColumn(1).setResizable(false);
+            tblUsuarios.getColumnModel().getColumn(2).setResizable(false);
+            tblUsuarios.getColumnModel().getColumn(3).setResizable(false);
         }
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
