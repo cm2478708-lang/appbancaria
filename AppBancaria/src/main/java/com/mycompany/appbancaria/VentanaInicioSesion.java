@@ -72,7 +72,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         jLabel3.setText("Usuario");
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel4.setText("Contra");
+        jLabel4.setText("Contraseña");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
