@@ -153,7 +153,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         if (cuentaOCorreo.isEmpty() || nipOContra.isEmpty()) {
             JOptionPane.showMessageDialog(
                     this,
-                    "Ingresa tu número de cuenta (16 dígitos) y tu NIP.",
+                    "Ingresa tu Correo y tu Contrania",
                     "Campos vacíos",
                     JOptionPane.WARNING_MESSAGE
             );
@@ -206,12 +206,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
                 JOptionPane.INFORMATION_MESSAGE
         );
 
-        javax.swing.JFrame ventanaAdmin = new javax.swing.JFrame("Potro Bank - Panel Admin");
-        ventanaAdmin.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
-        ventanaAdmin.setContentPane(new PanelAdmin());
-        ventanaAdmin.pack();
-        ventanaAdmin.setLocationRelativeTo(null);
-        ventanaAdmin.setVisible(true);
+        new VentanaUsuario().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jButton2ActionPerformed
 
