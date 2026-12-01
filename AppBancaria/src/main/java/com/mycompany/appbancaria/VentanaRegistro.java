@@ -49,6 +49,8 @@ public class VentanaRegistro extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setPreferredSize(new java.awt.Dimension(1000, 700));
 
+        txtContrasena.addActionListener(this::txtContrasenaActionPerformed);
+
         jLabel1.setFont(new java.awt.Font("Segoe UI Emoji", 0, 200)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 0, 204));
         jLabel1.setText("🐴");
@@ -71,15 +73,17 @@ public class VentanaRegistro extends javax.swing.JFrame {
         btnAtras.addActionListener(this::btnAtrasActionPerformed);
 
         txtNombre.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtNombre.addActionListener(this::txtNombreActionPerformed);
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel3.setText("Nombre completo");
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel4.setText("Contra");
+        jLabel4.setText("Contraseña");
 
         txtCorreo.addActionListener(this::txtCorreoActionPerformed);
 
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel5.setText("Correo(Usuario)");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -105,8 +109,8 @@ public class VentanaRegistro extends javax.swing.JFrame {
                         .addGap(318, 318, 318)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jLabel4)
-                            .addComponent(jLabel3)
-                            .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel5))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(txtNombre)
@@ -131,7 +135,7 @@ public class VentanaRegistro extends javax.swing.JFrame {
                     .addComponent(jLabel5))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, 66, Short.MAX_VALUE)
+                    .addComponent(jLabel4)
                     .addComponent(txtContrasena, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -148,7 +152,7 @@ public class VentanaRegistro extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 714, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -195,8 +199,22 @@ public class VentanaRegistro extends javax.swing.JFrame {
         }
 
        
-        Cuenta nuevaCuenta = BancoDatos.registrarCuenta(nombre, correo, contrasena);
+Cuenta nuevaCuenta;
 
+try {
+    nuevaCuenta = BancoDatos.registrarCuenta(nombre, correo, contrasena);
+
+} catch (IllegalStateException ex) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            ex.getMessage(),
+            "Error al guardar",
+            JOptionPane.ERROR_MESSAGE
+    );
+
+    return;
+}
         String mensajeExito = "¡Registro exitoso en Potro Bank!\n\n"
                 + "Titular: " + nuevaCuenta.getNombreCompleto() + "\n"
                 + "Correo: " + nuevaCuenta.getCorreo() + "\n"
@@ -216,6 +234,14 @@ public class VentanaRegistro extends javax.swing.JFrame {
         vp.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void txtNombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNombreActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtNombreActionPerformed
+
+    private void txtContrasenaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtContrasenaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtContrasenaActionPerformed
 
     /**
      * @param args the command line arguments
