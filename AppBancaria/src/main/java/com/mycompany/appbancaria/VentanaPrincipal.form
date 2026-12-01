@@ -73,11 +73,9 @@
                           <Component id="jButton3" min="-2" pref="106" max="-2" attributes="0"/>
                       </Group>
                   </Group>
-<<<<<<< Updated upstream
+
                   <EmptySpace pref="321" max="32767" attributes="0"/>
-=======
                   <EmptySpace pref="354" max="32767" attributes="0"/>
->>>>>>> Stashed changes
               </Group>
           </Group>
         </DimensionLayout>
