@@ -247,6 +247,11 @@ public class VentanaTransferir extends javax.swing.JFrame {
                 if(c.hacerTransferencia(c,txtAsunto.getText(),Double.parseDouble(txtMonto.getText()),txtNoCuenta.getText())){
                     JOptionPane.showMessageDialog(this,"Transferencia realizada con exito","Transferencia exitosa",JOptionPane.WARNING_MESSAGE);
                     lblSaldoValor.setText(String.valueOf(c.getSaldo()));
+                    txtNoCuenta.setText("");
+                    txtAsunto.setText("");
+                    txtClave1.setText("");
+                    txtClave2.setText("");
+                    txtMonto.setText("");
                 }
                 else{
                     JOptionPane.showMessageDialog(this,"Hubo un error al intentar realizar la transferencia","ERROR",JOptionPane.WARNING_MESSAGE);
