@@ -11,11 +11,12 @@ package com.mycompany.appbancaria;
 public class VentanaTransferir extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaTransferir.class.getName());
-
+    Cuenta c;
     /**
      * Creates new form VentanaTransferir
      */
-    public VentanaTransferir() {
+    public VentanaTransferir(Cuenta c) {
+        this.c = c;
         initComponents();
         setLocationRelativeTo(null);
         cbxVerClave1.addActionListener(e -> {
@@ -233,7 +234,7 @@ public class VentanaTransferir extends javax.swing.JFrame {
     }//GEN-LAST:event_cbxVerClave1ActionPerformed
 
     private void btnAtrasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAtrasActionPerformed
-        new VentanaUsuario().setVisible(true);
+        new VentanaUsuario(this.c).setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnAtrasActionPerformed
 
@@ -259,7 +260,6 @@ public class VentanaTransferir extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new VentanaTransferir().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

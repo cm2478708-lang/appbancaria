@@ -199,40 +199,40 @@ public class VentanaRegistro extends javax.swing.JFrame {
         }
 
        
-Cuenta nuevaCuenta;
+    Cuenta nuevaCuenta;
 
-try {
-    nuevaCuenta = BancoDatos.registrarCuenta(nombre, correo, contrasena);
+    try {
+        nuevaCuenta = BancoDatos.registrarCuenta(nombre, correo, contrasena);
 
-} catch (IllegalStateException ex) {
-
-    JOptionPane.showMessageDialog(
-            this,
-            ex.getMessage(),
-            "Error al guardar",
-            JOptionPane.ERROR_MESSAGE
-    );
-
-    return;
-}
-        String mensajeExito = "¡Registro exitoso en Potro Bank!\n\n"
-                + "Titular: " + nuevaCuenta.getNombreCompleto() + "\n"
-                + "Correo: " + nuevaCuenta.getCorreo() + "\n"
-                + "No. de Cuenta (16 dígitos): " + nuevaCuenta.getNumeroCuenta() + "\n"
-                + "NIP de Cuenta (4 dígitos): " + nuevaCuenta.getNipCuenta() + "\n"
-                + "Saldo inicial: $" + String.format("%.2f", nuevaCuenta.getSaldo()) + "\n\n"
-                + "Guarda bien tu número de cuenta y tu NIP.";
+    } catch (IllegalStateException ex) {
 
         JOptionPane.showMessageDialog(
                 this,
-                mensajeExito,
-                "Cuenta Creada",
-                JOptionPane.INFORMATION_MESSAGE
+                ex.getMessage(),
+                "Error al guardar",
+                JOptionPane.ERROR_MESSAGE
         );
 
-        VentanaPrincipal vp = new VentanaPrincipal();
-        vp.setVisible(true);
-        this.dispose();
+        return;
+    }
+            String mensajeExito = "¡Registro exitoso en Potro Bank!\n\n"
+                    + "Titular: " + nuevaCuenta.getNombreCompleto() + "\n"
+                    + "Correo: " + nuevaCuenta.getCorreo() + "\n"
+                    + "No. de Cuenta (16 dígitos): " + nuevaCuenta.getNumeroCuenta() + "\n"
+                    + "NIP de Cuenta (4 dígitos): " + nuevaCuenta.getNipCuenta() + "\n"
+                    + "Saldo inicial: $" + String.format("%.2f", nuevaCuenta.getSaldo()) + "\n\n"
+                    + "Guarda bien tu número de cuenta y tu NIP.";
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    mensajeExito,
+                    "Cuenta Creada",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+            VentanaPrincipal vp = new VentanaPrincipal();
+            vp.setVisible(true);
+            this.dispose();
     }//GEN-LAST:event_btnRegistrarseActionPerformed
 
     private void txtNombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNombreActionPerformed

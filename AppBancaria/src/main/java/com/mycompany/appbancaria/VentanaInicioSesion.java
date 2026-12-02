@@ -208,7 +208,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
                 JOptionPane.INFORMATION_MESSAGE
         );
 
-        new VentanaUsuario().setVisible(true);
+        new VentanaUsuario(cuentaEncontrada).setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnIniciarSesionActionPerformed
 
