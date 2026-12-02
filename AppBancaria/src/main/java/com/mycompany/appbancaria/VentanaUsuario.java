@@ -11,13 +11,18 @@ package com.mycompany.appbancaria;
 public class VentanaUsuario extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaUsuario.class.getName());
-
+    Cuenta c;
     /**
      * Creates new form VentanaUsuario
      */
-    public VentanaUsuario() {
+    public VentanaUsuario(Cuenta c) {
+        this.c = c;
         initComponents();
         setLocationRelativeTo(null);
+        lblNombre.setText(c.getNombreCompleto());
+        lblNoCuentaValor.setText(c.getNumeroCuenta());
+        txtClave.setText(c.getNipCuenta());
+        
         cbxVerClave.addActionListener(e -> {
             if(cbxVerClave.isSelected()){
                 txtClave.setEchoChar((char)0);
@@ -256,7 +261,7 @@ public class VentanaUsuario extends javax.swing.JFrame {
     }//GEN-LAST:event_cbxVerClaveActionPerformed
 
     private void btnTransaccionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTransaccionesActionPerformed
-        new VentanaTransferir().setVisible(true);
+        new VentanaTransferir(c).setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnTransaccionesActionPerformed
 
@@ -295,8 +300,7 @@ public class VentanaUsuario extends javax.swing.JFrame {
         }
         //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new VentanaUsuario().setVisible(true));
+        
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
