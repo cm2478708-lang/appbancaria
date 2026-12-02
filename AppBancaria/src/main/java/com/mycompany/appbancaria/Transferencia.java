@@ -6,65 +6,30 @@ package com.mycompany.appbancaria;
 
 import java.time.LocalDate;
 
-/**
- *
- * @author yisus
- */
 public class Transferencia {
-    Cuenta emisor;
-    String asunto;
-    double monto;
-    LocalDate fecha;
-    String destino;
-    double saldoRestante;
-
-    public Transferencia(Cuenta emisor,String asunto, double monto, LocalDate fecha, String noCuentaDestino,double saldoRestante) {
+    private final String emisor;        
+    private final String destino;       
+    private final String asunto;
+    private final double monto;
+    private final LocalDate fecha;
+    private final double saldoRestante; 
+    private final double saldoDestino;  
+    public Transferencia(String emisor, String destino, String asunto, double monto,
+                         LocalDate fecha, double saldoRestante, double saldoDestino) {
         this.emisor = emisor;
-        this.asunto = asunto;
-        this.monto = monto;
-        this.fecha = fecha;
-        this.destino = noCuentaDestino;
-        this.saldoRestante = saldoRestante;
-    }
-
-    public String getAsunto() {
-        return asunto;
-    }
-
-    public void setAsunto(String asunto) {
-        this.asunto = asunto;
-    }
-
-    public double getMonto() {
-        return monto;
-    }
-
-    public void setMonto(double monto) {
-        this.monto = monto;
-    }
-
-    public LocalDate getFecha() {
-        return fecha;
-    }
-
-    public void setFecha(LocalDate fecha) {
-        this.fecha = fecha;
-    }
-
-    public String getDestino() {
-        return destino;
-    }
-
-    public void setDestino(String destino) {
         this.destino = destino;
-    }
-
-    public double getSaldoRestante() {
-        return saldoRestante;
-    }
-
-    public void setSaldoRestante(double saldoRestante) {
+        this.asunto = asunto;
+        this.monto = monto;
+        this.fecha = fecha;
         this.saldoRestante = saldoRestante;
+        this.saldoDestino = saldoDestino;
     }
-    
+
+    public String getEmisor() { return emisor; }
+    public String getDestino() { return destino; }
+    public String getAsunto() { return asunto; }
+    public double getMonto() { return monto; }
+    public LocalDate getFecha() { return fecha; }
+    public double getSaldoRestante() { return saldoRestante; }
+    public double getSaldoDestino() { return saldoDestino; }
 }

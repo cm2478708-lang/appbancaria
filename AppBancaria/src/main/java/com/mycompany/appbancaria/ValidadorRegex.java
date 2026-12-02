@@ -11,13 +11,16 @@ import java.util.regex.Pattern;
 
 public class ValidadorRegex {
 
-    
     private static final String REGEX_NOMBRE = "^[a-zA-ZáéíóúÁÉÍÓÚñÑ]+(\\s+[a-zA-ZáéíóúÁÉÍÓÚñÑ]+)+$";
-    
-    
+
     private static final String REGEX_CORREO = "^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,6}$";
 
-    
+    private static final String REGEX_CUENTA = "^\\d{16}$";
+
+    private static final String REGEX_NIP = "^\\d{4}$";
+
+    private static final String REGEX_MONTO = "^\\d{1,9}(\\.\\d{1,2})?$";
+
     public static String validarNombre(String nombre) {
         if (nombre == null || nombre.trim().isEmpty()) {
             return "- El nombre completo no puede estar vacío.";
@@ -32,7 +35,6 @@ public class ValidadorRegex {
         return null;
     }
 
-    
     public static String validarCorreo(String correo) {
         if (correo == null || correo.trim().isEmpty()) {
             return "- El correo electrónico no puede estar vacío.";
@@ -43,7 +45,6 @@ public class ValidadorRegex {
         return null;
     }
 
-    
     public static String validarContrasena(String contrasena) {
         if (contrasena == null || contrasena.isEmpty()) {
             return "- La contraseña no puede estar vacía.";
@@ -69,5 +70,35 @@ public class ValidadorRegex {
         }
 
         return "- A tu contraseña le falta: " + String.join(", ", faltantes) + ".";
+    }
+
+    public static String validarNumeroCuenta(String cuenta) {
+        if (cuenta == null || cuenta.trim().isEmpty()) {
+            return "El número de cuenta no puede estar vacío.";
+        }
+        if (!Pattern.matches(REGEX_CUENTA, cuenta.trim())) {
+            return "El número de cuenta debe tener exactamente 16 dígitos (solo números).";
+        }
+        return null;
+    }
+
+    public static String validarNip(String nip) {
+        if (nip == null || nip.isEmpty()) {
+            return "El NIP no puede estar vacío.";
+        }
+        if (!Pattern.matches(REGEX_NIP, nip)) {
+            return "El NIP debe tener exactamente 4 dígitos (solo números).";
+        }
+        return null;
+    }
+
+    public static String validarMonto(String monto) {
+        if (monto == null || monto.trim().isEmpty()) {
+            return "El monto no puede estar vacío.";
+        }
+        if (!Pattern.matches(REGEX_MONTO, monto.trim())) {
+            return "El monto debe ser un número positivo con máximo 2 decimales.";
+        }
+        return null;
     }
 }

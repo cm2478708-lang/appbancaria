@@ -14,7 +14,11 @@ public class PanelAdmin extends javax.swing.JPanel {
 
     public PanelAdmin() {
         initComponents();
-        DefaultTableModel modelo = (DefaultTableModel) tblUsuarios.getModel();
+
+        // Cargar usuarios
+        DefaultTableModel modelo =
+                (DefaultTableModel) tblUsuarios.getModel();
+
         modelo.setRowCount(0);
 
         for (Cuenta c : BancoDatos.getCuentas()) {
@@ -25,8 +29,43 @@ public class PanelAdmin extends javax.swing.JPanel {
                 "$" + String.format("%.2f", c.getSaldo())
             });
         }
+
+        // Cargar transferencias
+        cargarMovimientosAdmin(tblRegistros);
+    }
+    private void cargarMovimientosAdmin(javax.swing.JTable tabla) {
+
+        javax.swing.table.DefaultTableModel m =
+                new javax.swing.table.DefaultTableModel(
+                        new String[]{"FECHA", "EMISOR", "DESTINO", "ASUNTO", "MONTO"}, 0) {
+
+            @Override
+            public boolean isCellEditable(int r, int col) {
+                return false;
+            }
+        };
+
+        for (Transferencia t : BancoDatos.getTransferencias()) {
+
+            m.addRow(new Object[]{
+                t.getFecha().toString(),
+                nombreDe(t.getEmisor()),
+                nombreDe(t.getDestino()),
+                t.getAsunto(),
+                String.format("%.2f", t.getMonto())
+            });
+        }
+
+        tabla.setModel(m);
     }
 
+    private String nombreDe(String numeroCuenta) {
+
+        Cuenta c = BancoDatos.buscarCuenta(numeroCuenta);
+
+        return (c == null ? "?" : c.getNombreCompleto())
+                + " (" + numeroCuenta + ")";
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

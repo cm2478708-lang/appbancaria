@@ -15,6 +15,33 @@ public class VentanaUsuario extends javax.swing.JFrame {
     /**
      * Creates new form VentanaUsuario
      */
+    private void cargarMovimientos() {
+
+    javax.swing.table.DefaultTableModel m =
+            (javax.swing.table.DefaultTableModel) tblMovimientos.getModel();
+
+    m.setRowCount(0);
+
+    java.util.List<Transferencia> lista =
+            BancoDatos.getMovimientosDe(c.getNumeroCuenta());
+
+    for (int i = lista.size() - 1; i >= 0; i--) {
+
+        Transferencia t = lista.get(i);
+
+        boolean enviada = t.getEmisor().equals(c.getNumeroCuenta());
+
+        m.addRow(new Object[]{
+            enviada ? t.getAsunto() : t.getAsunto() + " (recibido)",
+            (enviada ? "-" : "+") + String.format("%.2f", t.getMonto()),
+            t.getFecha().toString(),
+            enviada ? t.getDestino() : "De: " + t.getEmisor(),
+            String.format("%.2f",
+                    enviada ? t.getSaldoRestante() : t.getSaldoDestino())
+        });
+    }
+}
+    
     public VentanaUsuario(Cuenta c) {
         this.c = c;
         initComponents();
@@ -22,7 +49,8 @@ public class VentanaUsuario extends javax.swing.JFrame {
         lblNombre.setText(c.getNombreCompleto());
         lblNoCuentaValor.setText(c.getNumeroCuenta());
         txtClave.setText(c.getNipCuenta());
-        lblSaldoValor.setText(String.valueOf(c.getSaldo()));
+        lblSaldoValor.setText(String.format("%.2f", c.getSaldo()));
+        cargarMovimientos();
         
         cbxVerClave.addActionListener(e -> {
             if(cbxVerClave.isSelected()){
@@ -81,7 +109,7 @@ public class VentanaUsuario extends javax.swing.JFrame {
             .addGroup(pnlTituloLayout.createSequentialGroup()
                 .addGap(309, 309, 309)
                 .addComponent(lblTitulo)
-                .addContainerGap(384, Short.MAX_VALUE))
+                .addContainerGap(382, Short.MAX_VALUE))
         );
         pnlTituloLayout.setVerticalGroup(
             pnlTituloLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -242,9 +270,9 @@ public class VentanaUsuario extends javax.swing.JFrame {
                                     .addComponent(lblClave)
                                     .addComponent(txtClave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                             .addGroup(pnlUsuarioLayout.createSequentialGroup()
-                                .addGroup(pnlUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(lblNoCuentaValor)
-                                    .addComponent(btnTransacciones))
+                                .addGroup(pnlUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(btnTransacciones, javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(lblNoCuentaValor))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addGroup(pnlUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(cbxVerClave)

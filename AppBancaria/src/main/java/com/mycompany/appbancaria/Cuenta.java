@@ -1,13 +1,6 @@
 package com.mycompany.appbancaria;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-
-/**
- *
- * @author Bilsox
- */
 
 public class Cuenta {
     private String nombreCompleto;
@@ -16,9 +9,9 @@ public class Cuenta {
     private String numeroCuenta;
     private String nipCuenta;
     private double saldo;
-    private final List<Transferencia> transferencias = new ArrayList<>();
-    
-    public Cuenta(String nombreCompleto, String correo, String contrasena, String numeroCuenta, String nipCuenta, double saldo) {
+
+    public Cuenta(String nombreCompleto, String correo, String contrasena,
+                  String numeroCuenta, String nipCuenta, double saldo) {
         this.nombreCompleto = nombreCompleto;
         this.correo = correo;
         this.contrasena = contrasena;
@@ -27,78 +20,52 @@ public class Cuenta {
         this.saldo = saldo;
     }
 
-    public String getNombreCompleto() {
-        return nombreCompleto;
-    }
+    public String getNombreCompleto() { return nombreCompleto; }
+    public void setNombreCompleto(String nombreCompleto) { this.nombreCompleto = nombreCompleto; }
+    public String getCorreo() { return correo; }
+    public void setCorreo(String correo) { this.correo = correo; }
+    public String getContrasena() { return contrasena; }
+    public void setContrasena(String contrasena) { this.contrasena = contrasena; }
+    public String getNumeroCuenta() { return numeroCuenta; }
+    public String getNipCuenta() { return nipCuenta; }
+    public void setNipCuenta(String nipCuenta) { this.nipCuenta = nipCuenta; }
+    public double getSaldo() { return saldo; }
+    public void setSaldo(double saldo) { this.saldo = saldo; }
 
-    public void setNombreCompleto(String nombreCompleto) {
-        this.nombreCompleto = nombreCompleto;
-    }
+    public void restarSaldo(double monto) { this.saldo -= monto; }
+    public void sumarSaldo(double monto) { this.saldo += monto; }
 
-    public String getCorreo() {
-        return correo;
-    }
-
-    public void setCorreo(String correo) {
-        this.correo = correo;
-    }
-
-    public String getContrasena() {
-        return contrasena;
-    }
-
-    public void setContrasena(String contrasena) {
-        this.contrasena = contrasena;
-    }
-
-    public String getNumeroCuenta() {
-        return numeroCuenta;
-    }
-
-    public String getNipCuenta() {
-        return nipCuenta;
-    }
-
-    public void setNipCuenta(String nipCuenta) {
-        this.nipCuenta = nipCuenta;
-    }
-
-    public double getSaldo() {
-        return saldo;
-    }
-
-    public void setSaldo(double saldo) {
-        this.saldo = saldo;
-    }
-    
-    public void restarSaldo(double monto){
-        this.saldo -= monto;
-    }
-    
-    public void sumarSaldo(double monto){
-        this.saldo += monto;
-    }
-    
-    public boolean hacerTransferencia(Cuenta emisor,String asunto, double monto,String noCuentaDestino){
-        if (emisor.getNumeroCuenta().equals(noCuentaDestino)){
-            return false;
-        }
-        for(Cuenta c : BancoDatos.getCuentas()){
-            if(c.getNumeroCuenta().equals(noCuentaDestino)){
-                if(emisor.getSaldo() < monto || monto < 1){
-                    return false;
-                }
-                else {
-                    emisor.restarSaldo(monto);
-                    c.sumarSaldo(monto);
-                    Transferencia transferecia = new Transferencia(emisor,asunto,monto,LocalDate.now(),noCuentaDestino,emisor.getSaldo());
-                    transferencias.add(transferecia);
-                    BancoDatos.agregarTransferencia(transferecia);
-                    BancoDatos.guardarDatos();
-                    return true;
-                }
+    /** @return null si la transferencia se hizo; si no, el mensaje de error. */
+    public String hacerTransferencia(String asunto, double monto, String noCuentaDestino) {
+        synchronized (BancoDatos.class) {
+            if (numeroCuenta.equals(noCuentaDestino)) {
+                return "No puedes transferirte a tu propia cuenta.";
             }
+            Cuenta destino = BancoDatos.buscarCuenta(noCuentaDestino);
+            if (destino == null) {
+                return "La cuenta destino no existe.";
+            }
+            if (monto < 1) {
+                return "El monto mínimo es $1.00.";
+            }
+            if (monto > saldo) {
+                return "Saldo insuficiente.";
+            }
+
+            restarSaldo(monto);
+            destino.sumarSaldo(monto);
+
+            Transferencia t = new Transferencia(numeroCuenta, noCuentaDestino, asunto,
+                    monto, LocalDate.now(), saldo, destino.getSaldo());
+            try {
+                BancoDatos.registrarTransferencia(t);
+            } catch (IllegalStateException ex) {
+                // si falla el guardado, deshacemos
+                sumarSaldo(monto);
+                destino.restarSaldo(monto);
+                return "No se pudo guardar la operación. Intenta de nuevo.";
+            }
+            return null;
         }
-        return false;
     }
 }
