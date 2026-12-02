@@ -4,6 +4,8 @@
  */
 package com.mycompany.appbancaria;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author cm247
@@ -18,6 +20,7 @@ public class VentanaTransferir extends javax.swing.JFrame {
     public VentanaTransferir(Cuenta c) {
         this.c = c;
         initComponents();
+        lblSaldoValor.setText(String.valueOf(c.getSaldo()));
         setLocationRelativeTo(null);
         cbxVerClave1.addActionListener(e -> {
             if(cbxVerClave1.isSelected()){
@@ -59,10 +62,12 @@ public class VentanaTransferir extends javax.swing.JFrame {
         lblConfNIP = new javax.swing.JLabel();
         lblNIP = new javax.swing.JLabel();
         txtClave1 = new javax.swing.JPasswordField();
-        txtClave2 = new javax.swing.JPasswordField();
         cbxVerClave2 = new javax.swing.JCheckBox();
         cbxVerClave1 = new javax.swing.JCheckBox();
         btnAtras = new javax.swing.JButton();
+        lblSaldoValor = new javax.swing.JLabel();
+        lblSaldo = new javax.swing.JLabel();
+        txtClave2 = new javax.swing.JPasswordField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -118,10 +123,6 @@ public class VentanaTransferir extends javax.swing.JFrame {
         lblNIP.setText("NIP");
 
         txtClave1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
-        txtClave1.setText("jPasswordField1");
-
-        txtClave2.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
-        txtClave2.setText("jPasswordField1");
 
         cbxVerClave2.addActionListener(this::cbxVerClave2ActionPerformed);
 
@@ -132,6 +133,15 @@ public class VentanaTransferir extends javax.swing.JFrame {
         btnAtras.setForeground(new java.awt.Color(255, 255, 255));
         btnAtras.setText("ATRAS");
         btnAtras.addActionListener(this::btnAtrasActionPerformed);
+
+        lblSaldoValor.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblSaldoValor.setText("3774");
+
+        lblSaldo.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblSaldo.setText("Saldo $");
+
+        txtClave2.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        txtClave2.setPreferredSize(new java.awt.Dimension(89, 33));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -147,31 +157,38 @@ public class VentanaTransferir extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(35, 35, 35)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addGroup(layout.createSequentialGroup()
-                            .addComponent(lblMonto)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtMonto, javax.swing.GroupLayout.PREFERRED_SIZE, 314, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(layout.createSequentialGroup()
-                            .addComponent(lblNoCuenta)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                            .addComponent(txtNoCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, 314, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(layout.createSequentialGroup()
-                            .addComponent(lblAsunto)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtAsunto, javax.swing.GroupLayout.PREFERRED_SIZE, 314, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblNIP)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                .addComponent(lblNIP)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(txtClave1))
+                            .addComponent(lblConfNIP))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(txtClave1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(cbxVerClave1, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(txtClave2, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(cbxVerClave2, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(cbxVerClave1, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblConfNIP)
-                        .addGap(18, 18, 18)
-                        .addComponent(txtClave2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lblMonto)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(txtMonto, javax.swing.GroupLayout.PREFERRED_SIZE, 314, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lblNoCuenta)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(txtNoCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, 314, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lblAsunto)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(txtAsunto, javax.swing.GroupLayout.PREFERRED_SIZE, 314, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(97, 97, 97)
+                        .addComponent(lblSaldo)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(cbxVerClave2, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(lblSaldoValor)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -185,7 +202,10 @@ public class VentanaTransferir extends javax.swing.JFrame {
                 .addGap(31, 31, 31)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblNoCuenta)
-                    .addComponent(txtNoCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtNoCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(lblSaldo)
+                        .addComponent(lblSaldoValor)))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblMonto)
@@ -197,21 +217,21 @@ public class VentanaTransferir extends javax.swing.JFrame {
                 .addGap(25, 25, 25)
                 .addComponent(Separador1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(lblNIP)
-                        .addComponent(txtClave1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(cbxVerClave1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(20, 20, 20)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(lblConfNIP)
-                            .addComponent(txtClave2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(lblNIP)
+                            .addComponent(txtClave1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(20, 20, 20)
+                        .addComponent(lblConfNIP)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 190, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(cbxVerClave2, javax.swing.GroupLayout.DEFAULT_SIZE, 33, Short.MAX_VALUE)
-                        .addGap(184, 184, 184)))
+                        .addComponent(cbxVerClave1, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(cbxVerClave2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtClave2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(190, 190, 190)))
                 .addComponent(btnTransferir)
                 .addGap(30, 30, 30)
                 .addComponent(btnAtras, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -222,7 +242,27 @@ public class VentanaTransferir extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnTransferirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTransferirActionPerformed
-        // TODO add your handling code here:
+        try{
+            if(txtClave1.getText().equals(c.getNipCuenta()) && txtClave2.getText().equals(c.getNipCuenta() )){
+                if(c.hacerTransferencia(c,txtAsunto.getText(),Double.parseDouble(txtMonto.getText()),txtNoCuenta.getText())){
+                    JOptionPane.showMessageDialog(this,"Transferencia realizada con exito","Transferencia exitosa",JOptionPane.WARNING_MESSAGE);
+                    lblSaldoValor.setText(String.valueOf(c.getSaldo()));
+                    txtNoCuenta.setText("");
+                    txtAsunto.setText("");
+                    txtClave1.setText("");
+                    txtClave2.setText("");
+                    txtMonto.setText("");
+                }
+                else{
+                    JOptionPane.showMessageDialog(this,"Hubo un error al intentar realizar la transferencia","ERROR",JOptionPane.WARNING_MESSAGE);
+                }
+            }
+            else{
+                JOptionPane.showMessageDialog(this, "Ingresa el NIP correcto");
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Ingresa un monto válido");
+        }
     }//GEN-LAST:event_btnTransferirActionPerformed
 
     private void cbxVerClave2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbxVerClave2ActionPerformed
@@ -274,6 +314,8 @@ public class VentanaTransferir extends javax.swing.JFrame {
     private javax.swing.JLabel lblMonto;
     private javax.swing.JLabel lblNIP;
     private javax.swing.JLabel lblNoCuenta;
+    private javax.swing.JLabel lblSaldo;
+    private javax.swing.JLabel lblSaldoValor;
     private javax.swing.JPanel pnlTitulo;
     private javax.swing.JTextField txtAsunto;
     private javax.swing.JPasswordField txtClave1;

@@ -14,6 +14,7 @@ import java.util.Random;
 public class BancoDatos {
 
     private static final List<Cuenta> cuentas = new ArrayList<>();
+    private static final List<Transferencia> transferencias = new ArrayList<>();
     private static Cuenta cuentaActual = null;
     private static final Random random = new Random();
 
@@ -295,5 +296,9 @@ public class BancoDatos {
                     ex
             );
         }
+    }
+    
+    public static void agregarTransferencia(Transferencia t){
+        transferencias.add(t);
     }
 }

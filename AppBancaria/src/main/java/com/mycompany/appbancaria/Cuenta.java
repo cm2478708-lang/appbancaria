@@ -1,5 +1,9 @@
 package com.mycompany.appbancaria;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author Bilsox
@@ -12,7 +16,8 @@ public class Cuenta {
     private String numeroCuenta;
     private String nipCuenta;
     private double saldo;
-
+    private final List<Transferencia> transferencias = new ArrayList<>();
+    
     public Cuenta(String nombreCompleto, String correo, String contrasena, String numeroCuenta, String nipCuenta, double saldo) {
         this.nombreCompleto = nombreCompleto;
         this.correo = correo;
@@ -64,5 +69,36 @@ public class Cuenta {
 
     public void setSaldo(double saldo) {
         this.saldo = saldo;
+    }
+    
+    public void restarSaldo(double monto){
+        this.saldo -= monto;
+    }
+    
+    public void sumarSaldo(double monto){
+        this.saldo += monto;
+    }
+    
+    public boolean hacerTransferencia(Cuenta emisor,String asunto, double monto,String noCuentaDestino){
+        if (emisor.getNumeroCuenta().equals(noCuentaDestino)){
+            return false;
+        }
+        for(Cuenta c : BancoDatos.getCuentas()){
+            if(c.getNumeroCuenta().equals(noCuentaDestino)){
+                if(emisor.getSaldo() < monto || monto < 1){
+                    return false;
+                }
+                else {
+                    emisor.restarSaldo(monto);
+                    c.sumarSaldo(monto);
+                    Transferencia transferecia = new Transferencia(emisor,asunto,monto,LocalDate.now(),noCuentaDestino,emisor.getSaldo());
+                    transferencias.add(transferecia);
+                    BancoDatos.agregarTransferencia(transferecia);
+                    BancoDatos.guardarDatos();
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }
