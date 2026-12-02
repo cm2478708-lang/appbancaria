@@ -14,12 +14,30 @@ public class VentanaTransferir extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaTransferir.class.getName());
     Cuenta c;
+    
     public VentanaTransferir(Cuenta c) {
-    this.c = c;
-    initComponents();
-    setLocationRelativeTo(null);
+        this.c = c;
+        initComponents();
+        setLocationRelativeTo(null);
 
-    lblSaldoValor.setText(String.format("%.2f", c.getSaldo()));
+        lblSaldoValor.setText(String.format("%.2f", c.getSaldo()));
+        
+        cbxVerClave1.addActionListener(e -> {
+            if(cbxVerClave1.isSelected()){
+                txtClave1.setEchoChar((char)0);
+            }
+            else{
+                txtClave1.setEchoChar(('\u2022'));
+            }
+        });
+        cbxVerClave2.addActionListener(e -> {
+            if(cbxVerClave2.isSelected()){
+                txtClave2.setEchoChar((char)0);
+            }
+            else{
+                txtClave2.setEchoChar(('\u2022'));
+            }
+        });
 }
     /**
      * Creates new form VentanaTransferir
@@ -226,99 +244,99 @@ public class VentanaTransferir extends javax.swing.JFrame {
 
     private void btnTransferirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTransferirActionPerformed
 
-    String cuentaDestino = txtNoCuenta.getText().trim();
-    String montoTxt = txtMonto.getText().trim();
+        String cuentaDestino = txtNoCuenta.getText().trim();
+        String montoTxt = txtMonto.getText().trim();
 
-    String nip1 = new String(txtClave1.getPassword());
-    String nip2 = new String(txtClave2.getPassword());
+        String nip1 = new String(txtClave1.getPassword());
+        String nip2 = new String(txtClave2.getPassword());
 
-    String asunto = txtAsunto.getText().trim();
+        String asunto = txtAsunto.getText().trim();
 
-    if (asunto.isEmpty()) {
-        asunto = "Transferencia";
-    }
+        if (asunto.isEmpty()) {
+            asunto = "Transferencia";
+        }
 
-    // Validaciones
-    String error = ValidadorRegex.validarNumeroCuenta(cuentaDestino);
+        // Validaciones
+        String error = ValidadorRegex.validarNumeroCuenta(cuentaDestino);
 
-    if (error == null) {
-        error = ValidadorRegex.validarMonto(montoTxt);
-    }
+        if (error == null) {
+            error = ValidadorRegex.validarMonto(montoTxt);
+        }
 
-    if (error == null) {
-        error = ValidadorRegex.validarNip(nip1);
-    }
+        if (error == null) {
+            error = ValidadorRegex.validarNip(nip1);
+        }
 
-    if (error == null) {
-        error = ValidadorRegex.validarNip(nip2);
-    }
+        if (error == null) {
+            error = ValidadorRegex.validarNip(nip2);
+        }
 
-    if (error != null) {
-        JOptionPane.showMessageDialog(this, error);
-        return;
-    }
-
-    // Comprobar NIP
-    if (!nip1.equals(c.getNipCuenta())
-            || !nip2.equals(c.getNipCuenta())) {
-
-        JOptionPane.showMessageDialog(this, "NIP incorrecto.");
-        return;
-    }
-
-    try {
-
-        double monto = Double.parseDouble(montoTxt);
-
-        // Realizar transferencia
-        String resultado = c.hacerTransferencia(
-                asunto,
-                monto,
-                cuentaDestino
-        );
-
-        // Comprobar resultado
-        if (resultado != null) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    resultado,
-                    "Error en transferencia",
-                    JOptionPane.WARNING_MESSAGE
-            );
+        if (error != null) {
+            JOptionPane.showMessageDialog(this, error);
             return;
         }
 
-        // Obtener destinatario
-        Cuenta destino = BancoDatos.buscarCuenta(cuentaDestino);
+        // Comprobar NIP
+        if (!nip1.equals(c.getNipCuenta())
+                || !nip2.equals(c.getNipCuenta())) {
 
-        JOptionPane.showMessageDialog(
-                this,
-                "Transferencia realizada con exito.\n"
-                + "Enviaste $" + montoTxt
-                + " a " + destino.getNombreCompleto(),
-                "Transferencia exitosa",
-                JOptionPane.INFORMATION_MESSAGE
-        );
+            JOptionPane.showMessageDialog(this, "NIP incorrecto.");
+            return;
+        }
 
-        // Actualizar saldo
-        lblSaldoValor.setText(
-                String.format("%.2f", c.getSaldo())
-        );
+        try {
 
-        // Limpiar campos
-        txtNoCuenta.setText("");
-        txtAsunto.setText("");
-        txtClave1.setText("");
-        txtClave2.setText("");
-        txtMonto.setText("");
+            double monto = Double.parseDouble(montoTxt);
 
-    } catch (NumberFormatException e) {
+            // Realizar transferencia
+            String resultado = c.hacerTransferencia(
+                    asunto,
+                    monto,
+                    cuentaDestino
+            );
 
-        JOptionPane.showMessageDialog(
-                this,
-                "Ingresa un monto valido."
-        );
-    }
+            // Comprobar resultado
+            if (resultado != null) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        resultado,
+                        "Error en transferencia",
+                        JOptionPane.WARNING_MESSAGE
+                );
+                return;
+            }
+
+            // Obtener destinatario
+            Cuenta destino = BancoDatos.buscarCuenta(cuentaDestino);
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Transferencia realizada con exito.\n"
+                    + "Enviaste $" + montoTxt
+                    + " a " + destino.getNombreCompleto(),
+                    "Transferencia exitosa",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+            // Actualizar saldo
+            lblSaldoValor.setText(
+                    String.format("%.2f", c.getSaldo())
+            );
+
+            // Limpiar campos
+            txtNoCuenta.setText("");
+            txtAsunto.setText("");
+            txtClave1.setText("");
+            txtClave2.setText("");
+            txtMonto.setText("");
+
+        } catch (NumberFormatException e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Ingresa un monto valido."
+            );
+        }
     }//GEN-LAST:event_btnTransferirActionPerformed
 
     private void cbxVerClave2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbxVerClave2ActionPerformed
