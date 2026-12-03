@@ -5,7 +5,9 @@
 package com.mycompany.appbancaria;
 
 import javax.swing.JOptionPane;
-
+import java.io.IOException;
+import java.nio.file.Path;
+import javax.swing.JFileChooser;
 /**
  *
  * @author cm247
@@ -267,7 +269,6 @@ public class VentanaTransferir extends javax.swing.JFrame {
     }
 
     try {
-
         double monto = Double.parseDouble(montoTxt);
 
         // Realizar transferencia
@@ -291,14 +292,47 @@ public class VentanaTransferir extends javax.swing.JFrame {
         // Obtener destinatario
         Cuenta destino = BancoDatos.buscarCuenta(cuentaDestino);
 
-        JOptionPane.showMessageDialog(
-                this,
-                "Transferencia realizada con exito.\n"
-                + "Enviaste $" + montoTxt
-                + " a " + destino.getNombreCompleto(),
-                "Transferencia exitosa",
-                JOptionPane.INFORMATION_MESSAGE
-        );
+        try {
+            // Genera el ticket .txt dentro de la carpeta "recibos"
+            Path rutaRecibo = GeneradorRecibos.generarRecibo(c, destino, monto, asunto);
+
+            // Muestra éxito y pregunta si quiere guardar una copia en otra carpeta
+            int exportar = JOptionPane.showConfirmDialog(
+                    this,
+                    "Transferencia realizada con éxito.\n"
+                    + "Enviaste $" + String.format("%.2f", monto) + " a " + destino.getNombreCompleto() + "\n"
+                    + "Recibo guardado en: " + rutaRecibo + "\n\n"
+                    + "¿Deseas guardar una copia del recibo en otra carpeta?",
+                    "Transferencia exitosa",
+                    JOptionPane.YES_NO_OPTION,
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+            if (exportar == JOptionPane.YES_OPTION) {
+                JFileChooser selector = new JFileChooser();
+                selector.setDialogTitle("Guardar copia del recibo");
+                selector.setSelectedFile(rutaRecibo.getFileName().toFile());
+
+                if (selector.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
+                    Path destinoCopia = selector.getSelectedFile().toPath();
+                    GeneradorRecibos.copiarRecibo(rutaRecibo, destinoCopia);
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Copia guardada en:\n" + destinoCopia,
+                            "Recibo exportado",
+                            JOptionPane.INFORMATION_MESSAGE
+                    );
+                }
+            }
+
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "La transferencia se realizó, pero hubo un error al guardar el recibo:\n" + ex.getMessage(),
+                    "Error de archivo",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
 
         // Actualizar saldo
         lblSaldoValor.setText(
@@ -313,7 +347,6 @@ public class VentanaTransferir extends javax.swing.JFrame {
         txtMonto.setText("");
 
     } catch (NumberFormatException e) {
-
         JOptionPane.showMessageDialog(
                 this,
                 "Ingresa un monto valido."
@@ -322,11 +355,11 @@ public class VentanaTransferir extends javax.swing.JFrame {
     }//GEN-LAST:event_btnTransferirActionPerformed
 
     private void cbxVerClave2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbxVerClave2ActionPerformed
-        // TODO add your handling code here:
+        txtClave2.setEchoChar(cbxVerClave2.isSelected() ? (char) 0 : '\u2022');
     }//GEN-LAST:event_cbxVerClave2ActionPerformed
 
     private void cbxVerClave1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbxVerClave1ActionPerformed
-        // TODO add your handling code here:
+        txtClave1.setEchoChar(cbxVerClave1.isSelected() ? (char) 0 : '\u2022');
     }//GEN-LAST:event_cbxVerClave1ActionPerformed
 
     private void btnAtrasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAtrasActionPerformed

@@ -1,0 +1,22 @@
+==========================================
+                POTRO BANK                
+       COMPROBANTE DE TRANSFERENCIA       
+==========================================
+Fecha y hora:  03/12/2026 15:43:16
+------------------------------------------
+EMISOR
+  Titular:     Fabian Valenzuela
+  No. Cuenta:  6297052736233813
+------------------------------------------
+RECEPTOR
+  Titular:     Tung Tung Sahur
+  No. Cuenta:  3632369807716716
+------------------------------------------
+DETALLES DE LA OPERACION
+  Asunto:      prueba para ver si le txt
+               ahora se alienas xd
+  Monto:       $2000.00
+==========================================
+       Gracias por usar Potro Bank        
+   Conserve este recibo para aclaraciones 
+==========================================
