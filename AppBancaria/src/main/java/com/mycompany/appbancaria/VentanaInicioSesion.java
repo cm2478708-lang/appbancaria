@@ -162,12 +162,9 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
 
         
         if (cuentaOCorreo.equalsIgnoreCase("admin") && nipOContra.equals("admin")) {
-            javax.swing.JFrame ventanaAdmin = new javax.swing.JFrame("Potro Bank - Panel Admin");
-            ventanaAdmin.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
-            ventanaAdmin.setContentPane(new PanelAdmin());
-            ventanaAdmin.pack();
-            ventanaAdmin.setLocationRelativeTo(null);
-            ventanaAdmin.setVisible(true);
+            VentanaAdmin vA = new VentanaAdmin();
+            vA.setLocationRelativeTo(null);
+            vA.setVisible(true);
             this.dispose();
             return;
         }

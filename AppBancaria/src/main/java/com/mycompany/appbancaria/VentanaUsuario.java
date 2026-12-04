@@ -74,8 +74,6 @@ public class VentanaUsuario extends javax.swing.JFrame {
         jMenu1.setText("Archivo");
         jMenuItem1.setText("Exportar / Importar CSV y Respaldos...");
         jMenuItem2.setText("Cerrar sesión");
-        jMenuItem3.setText("Gestionar Cuentas, Movimientos y Regex...");
-        jMenuItem4.setText("Panel Admin");
         
         // Cargar datos del usuario
         lblNombre.setText(c.getNombreCompleto());
@@ -104,8 +102,6 @@ public class VentanaUsuario extends javax.swing.JFrame {
         // Clics en las opciones del menú
         jMenuItem1.addActionListener(e -> abrirDialogoArchivos());
         jMenuItem2.addActionListener(e -> btnAtrasActionPerformed(null));
-        jMenuItem3.addActionListener(e -> abrirDialogoGestion());
-        jMenuItem4.addActionListener(e -> abrirPanelAdmin());
         // Detener hilos si cierran la ventana con la X
         addWindowListener(new WindowAdapter() {
             @Override
@@ -156,35 +152,6 @@ public class VentanaUsuario extends javax.swing.JFrame {
         });
         dlg.setVisible(true);
     }
-    
-    private void abrirPanelAdmin() {
-        javax.swing.JFrame ventanaAdmin = new javax.swing.JFrame("Potro Bank - Panel Admin");
-        ventanaAdmin.setDefaultCloseOperation(javax.swing.JFrame.DISPOSE_ON_CLOSE);
-        ventanaAdmin.setContentPane(new PanelAdmin());
-        ventanaAdmin.pack();
-        ventanaAdmin.setLocationRelativeTo(null);
-        ventanaAdmin.setVisible(true);
-    }
-    
-    private void abrirDialogoGestion() {
-        DialogoGestionCuenta dlg = new DialogoGestionCuenta(this, () -> {
-            Cuenta refrescada = BancoDatos.buscarCuenta(c.getNumeroCuenta());
-            if (refrescada == null) {
-                detenerHilos();
-                BancoDatos.cerrarSesion();
-                new VentanaPrincipal().setVisible(true);
-                dispose();
-                return;
-            }
-            this.c = refrescada;
-            lblNombre.setText(c.getNombreCompleto());
-            txtClave.setText(c.getNipCuenta());
-            lblSaldoValor.setText(String.format("%.2f", c.getSaldo()));
-            cargarMovimientos();
-        });
-        dlg.setVisible(true);
-    }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -222,9 +189,6 @@ public class VentanaUsuario extends javax.swing.JFrame {
         jMenu1 = new javax.swing.JMenu();
         jMenuItem1 = new javax.swing.JMenuItem();
         jMenuItem2 = new javax.swing.JMenuItem();
-        jMenu2 = new javax.swing.JMenu();
-        jMenuItem3 = new javax.swing.JMenuItem();
-        jMenuItem4 = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
@@ -484,17 +448,6 @@ public class VentanaUsuario extends javax.swing.JFrame {
 
         jMenuBar1.add(jMenu1);
 
-        jMenu2.setText("Herramientas");
-
-        jMenuItem3.setText("jMenuItem3");
-        jMenuItem3.addActionListener(this::jMenuItem3ActionPerformed);
-        jMenu2.add(jMenuItem3);
-
-        jMenuItem4.setText("jMenuItem4");
-        jMenu2.add(jMenuItem4);
-
-        jMenuBar1.add(jMenu2);
-
         setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -558,10 +511,6 @@ public class VentanaUsuario extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnPausarHiloActionPerformed
 
-    private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jMenuItem3ActionPerformed
-
     /**
      * @param args the command line arguments
      */
@@ -595,12 +544,9 @@ public class VentanaUsuario extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> cbxFiltroMov;
     private javax.swing.JCheckBox cbxVerClave;
     private javax.swing.JMenu jMenu1;
-    private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
-    private javax.swing.JMenuItem jMenuItem3;
-    private javax.swing.JMenuItem jMenuItem4;
     private javax.swing.JLabel lblClave;
     private javax.swing.JLabel lblEstadoRespaldo;
     private javax.swing.JLabel lblMovimientos;
