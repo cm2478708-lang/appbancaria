@@ -9,6 +9,8 @@ package com.mycompany.appbancaria;
  * @author cm247
  */
 //Esta es una prueba para ver si actualiza xd atte:Bilsox
+//Esta es una prueba para ver si actualiza xd atte:Isaias
+//EL gerson es ballet
 public class AppBancaria {
 
     public static void main(String[] args) {
