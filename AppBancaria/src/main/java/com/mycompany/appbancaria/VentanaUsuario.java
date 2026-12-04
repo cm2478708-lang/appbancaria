@@ -207,7 +207,7 @@ public class VentanaUsuario extends javax.swing.JFrame {
             .addGroup(pnlTituloLayout.createSequentialGroup()
                 .addGap(309, 309, 309)
                 .addComponent(lblTitulo)
-                .addContainerGap(384, Short.MAX_VALUE))
+                .addContainerGap(382, Short.MAX_VALUE))
         );
         pnlTituloLayout.setVerticalGroup(
             pnlTituloLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -436,6 +436,7 @@ public class VentanaUsuario extends javax.swing.JFrame {
         jMenu1.add(jMenuItem1);
 
         jMenuItem2.setText("jMenuItem2");
+        jMenuItem2.addActionListener(this::jMenuItem2ActionPerformed);
         jMenu1.add(jMenuItem2);
 
         jMenuBar1.add(jMenu1);
@@ -486,6 +487,12 @@ public class VentanaUsuario extends javax.swing.JFrame {
             btnPausarHilo.setText("Reanudar respaldo");
         }
     }//GEN-LAST:event_btnPausarHiloActionPerformed
+
+    private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
+    BancoDatos.cerrarSesion();
+    new VentanaInicioSesion().setVisible(true);
+    this.dispose();
+    }//GEN-LAST:event_jMenuItem2ActionPerformed
 
     /**
      * @param args the command line arguments
