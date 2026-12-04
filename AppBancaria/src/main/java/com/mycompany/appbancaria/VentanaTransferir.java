@@ -17,12 +17,13 @@ public class VentanaTransferir extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaTransferir.class.getName());
     Cuenta c;
     public VentanaTransferir(Cuenta c) {
-    this.c = c;
-    initComponents();
-    setLocationRelativeTo(null);
+        this.c = c;
+        initComponents();
+        setLocationRelativeTo(null);
 
-    lblSaldoValor.setText(String.format("%.2f", c.getSaldo()));
-}
+        lblSaldoValor.setText(String.format("%.2f", c.getSaldo()));
+        chkGuardarRecibo.setSelected(true);
+    }
     /**
      * Creates new form VentanaTransferir
      */    /**
@@ -53,6 +54,8 @@ public class VentanaTransferir extends javax.swing.JFrame {
         lblSaldoValor = new javax.swing.JLabel();
         lblSaldo = new javax.swing.JLabel();
         txtClave2 = new javax.swing.JPasswordField();
+        chkGuardarRecibo = new javax.swing.JCheckBox();
+        chkEnmascarar = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -70,7 +73,7 @@ public class VentanaTransferir extends javax.swing.JFrame {
             .addGroup(pnlTituloLayout.createSequentialGroup()
                 .addGap(309, 309, 309)
                 .addComponent(jLabel1)
-                .addContainerGap(384, Short.MAX_VALUE))
+                .addContainerGap(382, Short.MAX_VALUE))
         );
         pnlTituloLayout.setVerticalGroup(
             pnlTituloLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -128,6 +131,11 @@ public class VentanaTransferir extends javax.swing.JFrame {
         txtClave2.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         txtClave2.setPreferredSize(new java.awt.Dimension(89, 33));
 
+        chkGuardarRecibo.setText("Guardar recibo automáticamente");
+        chkGuardarRecibo.addActionListener(this::chkGuardarReciboActionPerformed);
+
+        chkEnmascarar.setText("Enmascarar cuenta en comprobante");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -139,46 +147,55 @@ public class VentanaTransferir extends javax.swing.JFrame {
                         .addComponent(btnTransferir)
                         .addComponent(Separador1, javax.swing.GroupLayout.PREFERRED_SIZE, 461, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(0, 0, Short.MAX_VALUE))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(35, 35, 35)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                                .addComponent(lblNIP)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(txtClave1))
-                            .addComponent(lblConfNIP))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(txtClave2, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(cbxVerClave2, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(cbxVerClave1, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(lblMonto)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(txtMonto, javax.swing.GroupLayout.PREFERRED_SIZE, 314, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(lblNoCuenta)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(txtNoCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, 314, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(lblAsunto)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(txtAsunto, javax.swing.GroupLayout.PREFERRED_SIZE, 314, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(97, 97, 97)
-                        .addComponent(lblSaldo)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lblSaldoValor)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnAtras, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(16, 16, 16))
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(35, 35, 35)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                        .addComponent(lblNIP)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(txtClave1))
+                                    .addComponent(lblConfNIP))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(txtClave2, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(cbxVerClave2, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(cbxVerClave1, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(lblMonto)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(txtMonto, javax.swing.GroupLayout.PREFERRED_SIZE, 314, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(lblNoCuenta)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(txtNoCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, 314, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(lblAsunto)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(txtAsunto, javax.swing.GroupLayout.PREFERRED_SIZE, 314, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGap(97, 97, 97)
+                                .addComponent(lblSaldo)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(lblSaldoValor))))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(118, 118, 118)
+                            .addComponent(chkGuardarRecibo))
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                            .addGap(54, 54, 54)
+                            .addComponent(chkEnmascarar))))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -209,10 +226,14 @@ public class VentanaTransferir extends javax.swing.JFrame {
                             .addComponent(txtClave1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(20, 20, 20)
                         .addComponent(lblConfNIP)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 190, Short.MAX_VALUE))
+                        .addGap(24, 24, 24)
+                        .addComponent(chkGuardarRecibo)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(chkEnmascarar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(cbxVerClave1, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 14, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addComponent(cbxVerClave2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(txtClave2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -228,130 +249,127 @@ public class VentanaTransferir extends javax.swing.JFrame {
 
     private void btnTransferirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTransferirActionPerformed
 
-    String cuentaDestino = txtNoCuenta.getText().trim();
-    String montoTxt = txtMonto.getText().trim();
+        String cuentaDestino = txtNoCuenta.getText().trim();
+        String montoTxt = txtMonto.getText().trim();
+        String nip1 = new String(txtClave1.getPassword());
+        String nip2 = new String(txtClave2.getPassword());
+        String asunto = txtAsunto.getText().trim();
 
-    String nip1 = new String(txtClave1.getPassword());
-    String nip2 = new String(txtClave2.getPassword());
+        if (asunto.isEmpty()) {
+            asunto = "Transferencia";
+        }
 
-    String asunto = txtAsunto.getText().trim();
+        // Validaciones con expresiones regulares
+        String error = ValidadorRegex.validarNumeroCuenta(cuentaDestino);
+        if (error == null) {
+            error = ValidadorRegex.validarMonto(montoTxt);
+        }
+        if (error == null) {
+            error = ValidadorRegex.validarNip(nip1);
+        }
+        if (error == null) {
+            error = ValidadorRegex.validarNip(nip2);
+        }
 
-    if (asunto.isEmpty()) {
-        asunto = "Transferencia";
-    }
-
-    // Validaciones
-    String error = ValidadorRegex.validarNumeroCuenta(cuentaDestino);
-
-    if (error == null) {
-        error = ValidadorRegex.validarMonto(montoTxt);
-    }
-
-    if (error == null) {
-        error = ValidadorRegex.validarNip(nip1);
-    }
-
-    if (error == null) {
-        error = ValidadorRegex.validarNip(nip2);
-    }
-
-    if (error != null) {
-        JOptionPane.showMessageDialog(this, error);
-        return;
-    }
-
-    // Comprobar NIP
-    if (!nip1.equals(c.getNipCuenta())
-            || !nip2.equals(c.getNipCuenta())) {
-
-        JOptionPane.showMessageDialog(this, "NIP incorrecto.");
-        return;
-    }
-
-    try {
-        double monto = Double.parseDouble(montoTxt);
-
-        // Realizar transferencia
-        String resultado = c.hacerTransferencia(
-                asunto,
-                monto,
-                cuentaDestino
-        );
-
-        // Comprobar resultado
-        if (resultado != null) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    resultado,
-                    "Error en transferencia",
-                    JOptionPane.WARNING_MESSAGE
-            );
+        if (error != null) {
+            JOptionPane.showMessageDialog(this, error);
             return;
         }
 
-        // Obtener destinatario
-        Cuenta destino = BancoDatos.buscarCuenta(cuentaDestino);
-
-        try {
-            // Genera el ticket .txt dentro de la carpeta "recibos"
-            Path rutaRecibo = GeneradorRecibos.generarRecibo(c, destino, monto, asunto);
-
-            // Muestra éxito y pregunta si quiere guardar una copia en otra carpeta
-            int exportar = JOptionPane.showConfirmDialog(
-                    this,
-                    "Transferencia realizada con éxito.\n"
-                    + "Enviaste $" + String.format("%.2f", monto) + " a " + destino.getNombreCompleto() + "\n"
-                    + "Recibo guardado en: " + rutaRecibo + "\n\n"
-                    + "¿Deseas guardar una copia del recibo en otra carpeta?",
-                    "Transferencia exitosa",
-                    JOptionPane.YES_NO_OPTION,
-                    JOptionPane.INFORMATION_MESSAGE
-            );
-
-            if (exportar == JOptionPane.YES_OPTION) {
-                JFileChooser selector = new JFileChooser();
-                selector.setDialogTitle("Guardar copia del recibo");
-                selector.setSelectedFile(rutaRecibo.getFileName().toFile());
-
-                if (selector.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
-                    Path destinoCopia = selector.getSelectedFile().toPath();
-                    GeneradorRecibos.copiarRecibo(rutaRecibo, destinoCopia);
-                    JOptionPane.showMessageDialog(
-                            this,
-                            "Copia guardada en:\n" + destinoCopia,
-                            "Recibo exportado",
-                            JOptionPane.INFORMATION_MESSAGE
-                    );
-                }
-            }
-
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "La transferencia se realizó, pero hubo un error al guardar el recibo:\n" + ex.getMessage(),
-                    "Error de archivo",
-                    JOptionPane.ERROR_MESSAGE
-            );
+        // Comprobar NIP
+        if (!nip1.equals(c.getNipCuenta()) || !nip2.equals(c.getNipCuenta())) {
+            JOptionPane.showMessageDialog(this, "NIP incorrecto.");
+            return;
         }
 
-        // Actualizar saldo
-        lblSaldoValor.setText(
-                String.format("%.2f", c.getSaldo())
-        );
+        try {
+            double monto = Double.parseDouble(montoTxt);
 
-        // Limpiar campos
-        txtNoCuenta.setText("");
-        txtAsunto.setText("");
-        txtClave1.setText("");
-        txtClave2.setText("");
-        txtMonto.setText("");
+            // Realizar transferencia
+            String resultado = c.hacerTransferencia(asunto, monto, cuentaDestino);
+            if (resultado != null) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        resultado,
+                        "Error en transferencia",
+                        JOptionPane.WARNING_MESSAGE
+                );
+                return;
+            }
 
-    } catch (NumberFormatException e) {
-        JOptionPane.showMessageDialog(
-                this,
-                "Ingresa un monto valido."
-        );
-    }
+            Cuenta destino = BancoDatos.buscarCuenta(cuentaDestino);
+            String cuentaMostrar = chkEnmascarar.isSelected()
+                    ? ValidadorRegex.buscarYReemplazar(
+                            destino.getNumeroCuenta(),
+                            "^(\\d{4})\\d{8}(\\d{4})$",
+                            "$1********$2"
+                    )
+                    : destino.getNumeroCuenta();
+
+            if (chkGuardarRecibo.isSelected()) {
+                try {
+                    Path rutaRecibo = GeneradorRecibos.generarRecibo(c, destino, monto, asunto);
+
+                    int exportar = JOptionPane.showConfirmDialog(
+                            this,
+                            "Transferencia realizada con éxito.\n"
+                            + "Enviaste $" + String.format("%.2f", monto)
+                            + " a " + destino.getNombreCompleto()
+                            + " (" + cuentaMostrar + ")\n"
+                            + "Recibo guardado en: " + rutaRecibo + "\n\n"
+                            + "¿Deseas guardar una copia del recibo en otra carpeta?",
+                            "Transferencia exitosa",
+                            JOptionPane.YES_NO_OPTION,
+                            JOptionPane.INFORMATION_MESSAGE
+                    );
+
+                    if (exportar == JOptionPane.YES_OPTION) {
+                        JFileChooser selector = new JFileChooser();
+                        selector.setDialogTitle("Guardar copia del recibo");
+                        selector.setSelectedFile(rutaRecibo.getFileName().toFile());
+
+                        if (selector.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
+                            Path destinoCopia = selector.getSelectedFile().toPath();
+                            GeneradorRecibos.copiarRecibo(rutaRecibo, destinoCopia);
+                            JOptionPane.showMessageDialog(
+                                    this,
+                                    "Copia guardada en:\n" + destinoCopia,
+                                    "Recibo exportado",
+                                    JOptionPane.INFORMATION_MESSAGE
+                            );
+                        }
+                    }
+                } catch (IOException ex) {
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "La transferencia se realizó, pero hubo un error al guardar el recibo:\n" + ex.getMessage(),
+                            "Error de archivo",
+                            JOptionPane.ERROR_MESSAGE
+                    );
+                }
+            } else {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Transferencia realizada con éxito.\n"
+                        + "Enviaste $" + String.format("%.2f", monto)
+                        + " a " + destino.getNombreCompleto()
+                        + " (" + cuentaMostrar + ")",
+                        "Transferencia exitosa",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+            }
+
+            // Actualizar saldo y limpiar campos
+            lblSaldoValor.setText(String.format("%.2f", c.getSaldo()));
+            txtNoCuenta.setText("");
+            txtAsunto.setText("");
+            txtClave1.setText("");
+            txtClave2.setText("");
+            txtMonto.setText("");
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Ingresa un monto válido.");
+        }
     }//GEN-LAST:event_btnTransferirActionPerformed
 
     private void cbxVerClave2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbxVerClave2ActionPerformed
@@ -366,6 +384,10 @@ public class VentanaTransferir extends javax.swing.JFrame {
         new VentanaUsuario(this.c).setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnAtrasActionPerformed
+
+    private void chkGuardarReciboActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkGuardarReciboActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_chkGuardarReciboActionPerformed
 
     /**
      * @param args the command line arguments
@@ -397,6 +419,8 @@ public class VentanaTransferir extends javax.swing.JFrame {
     private javax.swing.JButton btnTransferir;
     private javax.swing.JCheckBox cbxVerClave1;
     private javax.swing.JCheckBox cbxVerClave2;
+    private javax.swing.JCheckBox chkEnmascarar;
+    private javax.swing.JCheckBox chkGuardarRecibo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblAsunto;
     private javax.swing.JLabel lblConfNIP;

@@ -1,0 +1,25 @@
+==========================================
+                POTRO BANK                
+       COMPROBANTE DE TRANSFERENCIA       
+==========================================
+Fecha y hora:  03/12/2026 18:42:59
+------------------------------------------
+EMISOR
+  Titular:     Usuario Prueba Potro
+  No. Cuenta:  4000123456789012
+------------------------------------------
+RECEPTOR
+  Titular:     Fabian Valenzuela
+  No. Cuenta:  4057023113247524
+------------------------------------------
+DETALLES DE LA OPERACION
+  Asunto:      prueba definitiva de
+               transaciones con generacion
+               de txt,cuentas y
+               movimiendos dat en la
+               carpeta recibidos
+  Monto:       $500.00
+==========================================
+       Gracias por usar Potro Bank        
+   Conserve este recibo para aclaraciones 
+==========================================
