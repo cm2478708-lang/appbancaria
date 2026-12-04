@@ -90,11 +90,11 @@ public class VentanaAdmin extends javax.swing.JFrame {
 
         Ventanas.setText("File");
 
-        itmTablas.setText("Admin");
+        itmTablas.setText("panel");
         itmTablas.addActionListener(this::itmTablasActionPerformed);
         Ventanas.add(itmTablas);
 
-        itmAdmin.setText("Admin aura");
+        itmAdmin.setText("Herramientas");
         Ventanas.add(itmAdmin);
 
         jMenuBar1.add(Ventanas);
