@@ -249,7 +249,6 @@ public class PanelAdmin extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnAtrasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAtrasActionPerformed
-        new VentanaInicioSesion().setVisible(true);
         java.awt.Window ventana = javax.swing.SwingUtilities.getWindowAncestor(this);
         if (ventana != null) {
             ventana.dispose();
