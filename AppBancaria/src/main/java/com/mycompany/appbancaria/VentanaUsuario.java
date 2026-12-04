@@ -9,7 +9,6 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.nio.file.Paths;
 import java.util.List;
-import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 /**
  *
@@ -101,7 +100,6 @@ public class VentanaUsuario extends javax.swing.JFrame {
 
         // Clics en las opciones del menú
         jMenuItem1.addActionListener(e -> abrirDialogoArchivos());
-        jMenuItem2.addActionListener(e -> btnAtrasActionPerformed(null));
         // Detener hilos si cierran la ventana con la X
         addWindowListener(new WindowAdapter() {
             @Override
@@ -176,7 +174,6 @@ public class VentanaUsuario extends javax.swing.JFrame {
         tblMovimientos = new javax.swing.JTable();
         Separador2 = new javax.swing.JSeparator();
         lblMovimientos = new javax.swing.JLabel();
-        btnAtras = new javax.swing.JButton();
         lblSaldo = new javax.swing.JLabel();
         lblSaldoValor = new javax.swing.JLabel();
         txtBuscarMov = new javax.swing.JTextField();
@@ -185,6 +182,7 @@ public class VentanaUsuario extends javax.swing.JFrame {
         btnPausarHilo = new javax.swing.JButton();
         cbxFiltroMov = new javax.swing.JComboBox<>();
         lblEstadoRespaldo = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMenuItem1 = new javax.swing.JMenuItem();
@@ -297,12 +295,6 @@ public class VentanaUsuario extends javax.swing.JFrame {
         lblMovimientos.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         lblMovimientos.setText("Ultimos movimientos");
 
-        btnAtras.setBackground(new java.awt.Color(0, 0, 204));
-        btnAtras.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        btnAtras.setForeground(new java.awt.Color(255, 255, 255));
-        btnAtras.setText("Cerrar sesion");
-        btnAtras.addActionListener(this::btnAtrasActionPerformed);
-
         lblSaldo.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         lblSaldo.setText("Saldo $");
 
@@ -320,6 +312,9 @@ public class VentanaUsuario extends javax.swing.JFrame {
         cbxFiltroMov.addActionListener(this::cbxFiltroMovActionPerformed);
 
         lblEstadoRespaldo.setText("Auto-respaldo: ACTIVO");
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel1.setText("Buscador");
 
         javax.swing.GroupLayout pnlUsuarioLayout = new javax.swing.GroupLayout(pnlUsuario);
         pnlUsuario.setLayout(pnlUsuarioLayout);
@@ -348,8 +343,10 @@ public class VentanaUsuario extends javax.swing.JFrame {
                                         .addComponent(lblMovimientos, javax.swing.GroupLayout.PREFERRED_SIZE, 224, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                         .addComponent(cbxFiltroMov, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(18, 18, 18)
-                                        .addComponent(txtBuscarMov, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGap(37, 37, 37)
+                                        .addComponent(jLabel1)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtBuscarMov, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE))
                                     .addGroup(pnlUsuarioLayout.createSequentialGroup()
                                         .addComponent(lblClave)
                                         .addGap(18, 18, 18)
@@ -379,9 +376,7 @@ public class VentanaUsuario extends javax.swing.JFrame {
                                     .addComponent(lblRelojSesion, javax.swing.GroupLayout.Alignment.TRAILING)))))
                     .addComponent(scpMovimientos, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(Separador1))
-                .addGap(40, 40, 40)
-                .addComponent(btnAtras)
-                .addGap(138, 138, 138))
+                .addGap(318, 318, 318))
         );
         pnlUsuarioLayout.setVerticalGroup(
             pnlUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -429,16 +424,13 @@ public class VentanaUsuario extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(pnlUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(cbxFiltroMov, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtBuscarMov, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(txtBuscarMov, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel1))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addGroup(pnlUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(scpMovimientos, javax.swing.GroupLayout.PREFERRED_SIZE, 420, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlUsuarioLayout.createSequentialGroup()
-                        .addComponent(btnAtras)
-                        .addGap(36, 36, 36))))
+                .addComponent(scpMovimientos, javax.swing.GroupLayout.PREFERRED_SIZE, 420, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        jMenu1.setText("Aarchivo");
+        jMenu1.setText("Archivo");
 
         jMenuItem1.setText("jMenuItem1");
         jMenu1.add(jMenuItem1);
@@ -454,7 +446,7 @@ public class VentanaUsuario extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 999, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(pnlUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 840, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -473,22 +465,6 @@ public class VentanaUsuario extends javax.swing.JFrame {
         new VentanaTransferir(c).setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnTransaccionesActionPerformed
-
-    private void btnAtrasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAtrasActionPerformed
-        int opcion = JOptionPane.showConfirmDialog(
-                this,
-                "¿Estás seguro de cerrar la sesión?",
-                "Cerrar sesión",
-                JOptionPane.YES_NO_OPTION
-        );
-
-        if (opcion == JOptionPane.YES_OPTION) {
-            detenerHilos();
-            BancoDatos.cerrarSesion();
-            new VentanaPrincipal().setVisible(true);
-            this.dispose();
-        }
-    }//GEN-LAST:event_btnAtrasActionPerformed
 
     private void cbxFiltroMovActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbxFiltroMovActionPerformed
         cargarMovimientos();
@@ -538,11 +514,11 @@ public class VentanaUsuario extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JSeparator Separador1;
     private javax.swing.JSeparator Separador2;
-    private javax.swing.JButton btnAtras;
     private javax.swing.JButton btnPausarHilo;
     private javax.swing.JButton btnTransacciones;
     private javax.swing.JComboBox<String> cbxFiltroMov;
     private javax.swing.JCheckBox cbxVerClave;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
